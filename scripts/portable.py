@@ -23,7 +23,7 @@ REQUIRED_FILES = (
     "_internal/pymupdf/_mupdf.pyd", "engine/libreoffice/program/soffice.com",
     "engine/libreoffice/program/soffice.bin", "engine/ffmpeg/bin/ffmpeg.exe",
     "engine/ffmpeg/bin/ffprobe.exe", "engine/unlock-music/um.exe",
-    "engine/compliance/binary-pins.json", "engine/compliance/signatures.json",
+    "engine/compliance/VC-RUNTIME.txt", "engine/compliance/binary-pins.json", "engine/compliance/signatures.json",
 )
 BLOCK = {".git", ".venv", ".tmp", ".cache", "__pycache__", "tests", "test", "logs", "lo-profile"}
 
@@ -114,7 +114,7 @@ FFmpeg 与 FFprobe 对应源码和构建脚本随包放在 engine/ffmpeg/FFmpeg-
 先在 D 盘空目录展开顶层 LocalDocShift，再放入 D:\\LocalDocShift，避免双层目录。
 在当前用户实际桌面创建 文档转档助手.lnk，目标及图标均用 D:\\LocalDocShift\\LocalDocShift.exe，
 起始位置为 D:\\LocalDocShift。不要覆盖冲突快捷方式。失败时说明路径和修复建议。
-双击启动并用合成文档验收，无需另装 Python、Office 或引擎。不改 PATH、注册表或文件关联。
+首次启动由本人阅读并决定是否接受运行库条款，Agent 不得代点。拒绝时停止。获同意后用合成文档验收，无需另装 Python、Office 或引擎。不改 PATH、注册表或文件关联。
 专用音频可能联网，登录态、运行中的客户端、会员或购买权限及本机数据库均不随包提供。
 不得自动登录或代替用户授权。无 OCR，CSV 仅首表，密码 PDF 输出未加密。
 

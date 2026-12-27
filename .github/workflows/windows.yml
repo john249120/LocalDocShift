@@ -21,6 +21,8 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force .tmp | Out-Null
+          python -B -m unittest discover -s tests -p test_vc_consent.py -v
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python -B -m unittest discover -s tests -p test_release_evidence.py -v
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python -B -m unittest discover -s tests -p test_portable_archive.py -v

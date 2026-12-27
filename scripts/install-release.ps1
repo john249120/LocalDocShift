@@ -58,6 +58,21 @@ function Install-PortableArchive {
         $stream.Position=0
         $zip=[IO.Compression.ZipArchive]::new($stream,[IO.Compression.ZipArchiveMode]::Read,$true)
         try {
+            $terms = $zip.GetEntry('LocalDocShift/engine/compliance/VC-RUNTIME.txt')
+            if (!$terms -or $terms.Length -gt 32768) {throw '缺少有效的运行库条款。'}
+            $data = $terms.Open()
+            try {
+                $memory = [IO.MemoryStream]::new()
+                $data.CopyTo($memory)
+                $memory.Position = 0
+                if ((Get-FileHash -InputStream $memory -Algorithm SHA256).Hash -ne '4f92b28236f56a725ef0d2023907f5238bd3a3b3c4e3c08decd117737ad68c6b') {
+                    throw '运行库条款摘要不匹配，请核对安装脚本版本。'
+                }
+                $message = [Text.Encoding]::UTF8.GetString($memory.ToArray())
+            } finally { $data.Dispose() }
+            Add-Type -AssemblyName System.Windows.Forms
+            $answer = [Windows.Forms.MessageBox]::Show($message,'文档转档助手 · 安装者确认','YesNoCancel','Question','Button2')
+            if ($answer -ne 'Yes') {throw '未同意运行库条款，已取消。'}
             foreach ($entry in $zip.Entries) {
                 $key=$entry.FullName
                 if (!$key.StartsWith('LocalDocShift/') -or $key -match '[:\\]|(^|/)\.{1,2}(/|$)|//|[. ]/' -or

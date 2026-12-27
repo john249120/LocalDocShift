@@ -18,6 +18,10 @@ def main():
         if testroot.is_relative_to(store.root / ".tmp"):
             store = Storage(testroot)
     try:
+        if getattr(sys, "frozen", False):
+            from localdocshift.vc_consent import confirm, local_receipt, prompt
+            if not confirm(store.root, local_receipt(store.root), prompt, worker):
+                return 1
         store.prepare()
         if worker:
             if sys.argv[1] == "--media-worker":

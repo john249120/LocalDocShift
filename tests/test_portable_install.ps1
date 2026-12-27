@@ -20,6 +20,13 @@ foreach ($file in 'LocalDocShift.exe','README.md','THIRD_PARTY_NOTICES.md','LICE
     [IO.File]::WriteAllText($path,'synthetic')
 }
 [IO.File]::WriteAllText("$source\release.json",'{"app":"LocalDocShift","version":"1.4.0","portable":true}')
+Copy-Item "$project\licenses\VC-RUNTIME.txt" "$source\engine\compliance"
+# Only the synthetic installer copy uses a stub. Never run the production dialog in CI.
+$original = [IO.File]::ReadAllText($installer)
+$installer = "$root\mock-install.ps1"
+$pattern = '(?m)^ +\$answer = \[Windows.Forms.MessageBox\]::Show.*$'
+if ([regex]::Matches($original,$pattern).Count -ne 1) {throw '无法定位安装确认框'}
+[IO.File]::WriteAllText($installer,($original -replace $pattern,'            $$answer = "No"'),[Text.Encoding]::UTF8)
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 [IO.Compression.ZipFile]::CreateFromDirectory("$root\source",$zip)
 $sha=(Get-FileHash -LiteralPath $zip).Hash
@@ -31,6 +38,8 @@ function Assert-PortableFailure([scriptblock]$Action,[string]$Expected) {
 Assert-PortableFailure {& $installer -Archive $zip -DestinationParent 'C:\' -ExpectedSha256 $sha} 'D 盘'
 Assert-PortableFailure {& $installer -Archive $zip -DestinationParent $root -ShortcutDirectory $desk -ExpectedSha256 ('0'*64)} 'SHA-256'
 Assert-PortableFailure {& $installer -Archive "$root\missing.zip" -DestinationParent $root -ShortcutDirectory $desk -ExpectedSha256 $sha} '找不到 ZIP'
+Assert-PortableFailure {& $installer @options} '未同意'
+[IO.File]::WriteAllText($installer,($original -replace $pattern,'            $$answer = "Yes"'),[Text.Encoding]::UTF8)
 if (Test-Path $target) {throw '校验失败时不应写入目标'}
 & $installer @options
 $link=(New-Object -ComObject WScript.Shell).CreateShortcut("$desk\文档转档助手.lnk")

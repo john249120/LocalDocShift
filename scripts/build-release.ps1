@@ -1,5 +1,7 @@
 ﻿[CmdletBinding()]
 param(
+    [string] $ReviewKit,
+    [string] $VisualStudioRoot,
     [string] $BasePython = "D:\DeepSeek\tools\python-3.14\python\python.exe",
     [string] $LibreOffice = "D:\DeepSeek\tools\office-tools\libreoffice",
     [string] $FFmpeg = "D:\DeepSeek\tools\ffmpeg-9.1\bin",
@@ -103,6 +105,7 @@ try {
     }
     Test-LocalDocShiftSignature -File "$package\LocalDocShift.exe" -ExpectedThumbprint $SigningThumbprint -RequireSigned:$RequireSigned
     $evidence = New-Item -ItemType Directory -Force "$package\engine\compliance"
+    Copy-Item -LiteralPath "$Project\licenses\VC-RUNTIME.txt" -Destination $evidence.FullName
     $pins = Get-Content -LiteralPath "$PSScriptRoot\binary-pins.json" -Raw -Encoding UTF8 | ConvertFrom-Json
     $signatures = [ordered]@{}
     foreach ($key in $pins.PSObject.Properties) {
@@ -122,6 +125,10 @@ try {
     $signatures['LocalDocShift.exe'] = [string](Get-AuthenticodeSignature -LiteralPath "$package\LocalDocShift.exe").Status
     $signatures | ConvertTo-Json | Set-Content -LiteralPath "$evidence\signatures.json" -Encoding ASCII
     Copy-Item -LiteralPath "$PSScriptRoot\binary-pins.json" -Destination $evidence.FullName
+    if ($ReviewKit) {
+        if (!$VisualStudioRoot) { throw '请指定 VisualStudioRoot' }
+        Invoke-LocalDocShiftPython scripts\prepare_review.py $package $ReviewKit $VisualStudioRoot
+    }
     Invoke-LocalDocShiftPython scripts\collect-compliance.py $package
     Invoke-LocalDocShiftPython scripts\check-package.py $package
     $inventoryHash=(Get-FileHash -LiteralPath "$package\engine\compliance\inventory.json" -Algorithm SHA256).Hash

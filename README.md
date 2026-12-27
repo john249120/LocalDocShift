@@ -1,10 +1,12 @@
 # LocalDocShift · 文档转档助手
 
-把文档、表格、演示文稿、PDF、图片和音频放进同一个 Windows 队列，为每个文件单独选择目标格式。适合一次整理多种材料，也可以只抽取几页 PDF，或给手册加一张封面。
+[![Windows 基础检查](https://github.com/john249120/LocalDocShift/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/john249120/LocalDocShift/actions/workflows/windows.yml) · **v1.4.0** · Windows x64 · [AGPL-3.0-or-later](LICENSE)
 
-**1.4.0 · Windows x64 · [AGPL-3.0-or-later](LICENSE)**
+在同一个队列里批量转换文档、表格、幻灯片、PDF、图片和音频。每个文件可以选择不同的输出格式，也可以把多份 PDF 和图片合成一本手册。
 
-推荐使用自包含便携 ZIP。当前为本地候选包，主程序未签名，尚未上传 GitHub Releases。第三方组件再分发审查仍在进行。
+[下载源码 ZIP](https://github.com/john249120/LocalDocShift/archive/refs/heads/main.zip) · [开发环境与构建](docs/环境配置.md) · [使用说明](docs/使用说明.md) · [报告问题](https://github.com/john249120/LocalDocShift/issues/new/choose)
+
+> **便携版尚未发布。** 当前公开的是源码，解压后没有可直接运行的 EXE。第三方组件的[再分发核对](docs/第三方许可说明.md)仍在进行。便携版发布后可在 [Releases](https://github.com/john249120/LocalDocShift/releases) 下载。
 
 ![同一批次将简报、手册和封面转为三份文件](assets/results.png)
 
@@ -12,22 +14,28 @@
 
 ## 第一次使用
 
-### 下载与部署
+**只有源码**　先看[环境配置](docs/环境配置.md)。使用 D 盘上的 Python 3.14 和锁定依赖启动 `app.py`。完整构建还需要自行准备三套外部工具，源码压缩包不含这些引擎。
 
-1. 发布后在本仓库 **Releases → v1.4.0** 选择 `LocalDocShift-v1.4.0-portable.zip`。GitHub 的 Source code 归档不含运行环境。
+### 便携版发布后如何安装
+
+<details>
+<summary>展开查看校验、解压和快捷方式设置</summary>
+
+
+1. 发布后在 [Releases](https://github.com/john249120/LocalDocShift/releases) 的 v1.4.0 附件中 选择 `LocalDocShift-v1.4.0-portable.zip`。GitHub 的 Source code 归档不含运行环境。
 2. 对照可信发布说明验证 SHA-256。本次候选包摘要为 `e3faede7714b59295051362024051825851e33054cec1f7bc4ba30600f7fbfab`。不同构建不能沿用此值。
 3. 首次安装把 ZIP 解压到 D 盘根目录，得到 `D:\LocalDocShift\LocalDocShift.exe`。不要在 C 盘运行。已有安装时，先确认是否更新，关闭并备份整个旧目录，保留 data 和 output。
 4. 在当前用户桌面新建“文档转档助手”快捷方式，目标和图标选上述 EXE，起始位置设为 `D:\LocalDocShift`。双击启动，无需另装 Python、Office、WPS 或转换引擎。
 
 [校验、安装与升级步骤](docs/环境配置.md) · [给部署 Agent 的指令](docs/发布说明.md)
 
+</details>
+
 ### 开始转换
 
 1. 等待引擎检测，拖入文件或文件夹。左栏按行调整“转为”，中栏打开“完整计划”检查顺序和跳过项。
 2. 确认输出位置，按 Ctrl+Enter。默认写到程序旁的 `output`，同名文件自动加编号，默认不覆盖。
 3. 双击右栏结果检查内容。失败时点“详情”，解决问题后重试。扫描页、复杂表格和特殊字体请逐页核对。
-
-**只有源码**　先看[环境配置](docs/环境配置.md)。使用 D 盘上的 Python 3.14 和锁定依赖启动 `app.py`。完整构建还需要自行准备三套外部工具，源码压缩包不含这些引擎。
 
 <details>
 <summary>查看主界面、逐文件选择和整理窗口</summary>
@@ -63,6 +71,10 @@
 > 文档在本机处理。**专用音频可能联网，默认未禁用。** 新版 QQ 音乐文件可能涉及读取客户端登录配置和进程内存，向平台发送账号认证信息及歌曲标识。其他平台可能读取本机客户端数据库。底栏常驻提示，转换前不逐次确认。仅处理有权转换的材料，使用前核对服务条款。可在设置禁用专用音频和账号访问。
 
 程序、设置、缓存和输出放在 D 盘。部署脚本另涉及 C 盘桌面快捷方式，系统与外部查看器可能保留历史。关闭程序再整目录复制，升级前备份 `data` 和 `output`。自选绝对路径会保留，点“恢复默认”可跟随新目录。不要把用过的目录发给别人。
+
+## 自动化检查
+
+[Windows 工作流](https://github.com/john249120/LocalDocShift/actions/workflows/windows.yml) 在推送与拉取请求时检查 Python 语法、版本、文档相对链接，并用合成文件验证清单和便携包。绿色状态只代表这些检查通过。实际转换、签名和升级仍需在带引擎的 Windows 环境中验收。
 
 ## 从哪里继续
 

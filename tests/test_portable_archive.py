@@ -43,7 +43,10 @@ class ArchiveTests(unittest.TestCase):
         sha = digest(path)
         self.assertEqual(path.name, "LocalDocShift-v1.4.0-portable.zip")
         self.assertEqual(path.with_suffix(".sha256").read_text().split()[0], sha)
-        self.assertIn(sha, path.with_suffix(".md").read_text(encoding="utf8"))
+        notes = path.with_suffix(".md").read_text(encoding="utf8")
+        self.assertIn(sha, notes)
+        self.assertIn("https://github.com/john249120/LocalDocShift/releases", notes)
+        self.assertIn("未找到对应版本或附件时停止", notes)
         with ZipFile(path) as z:
             names = z.namelist()
             self.assertTrue(all(p.startswith("LocalDocShift/") for p in names))

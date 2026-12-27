@@ -100,13 +100,13 @@ def build(root, out, v):
 
 **SHA-256**  `{sha}`
 
-仅本地构建，未上传。仓库地址为 <待发布后填写的仓库 URL>。项目采用 AGPL-3.0-or-later。
+仅本地构建，未上传。[源码仓库](https://github.com/john249120/LocalDocShift) · [发布页](https://github.com/john249120/LocalDocShift/releases)。项目采用 AGPL-3.0-or-later。
 发布时在同一版本提供完整对应源码、构建脚本和各组件对应源码或适用的合规交付方式。
 FFmpeg 对应源码、Qt 与 PyMuPDF 授权义务及第三方音乐组件来源和分发权尚待核实。
 
 ## 交给部署 Agent 的指令
 
-从上述仓库 Releases 的 v{v} 下载 `{archive.name}`，不要下载 Source code。未填仓库地址时停止。
+从上述仓库 Releases 的 v{v} 下载 `{archive.name}`，不要下载 Source code。未找到对应版本或附件时停止，不使用镜像或其他版本替代。
 使用 Get-FileHash -Algorithm SHA256 核对上面的完整摘要，失败或不一致时停止，报告中文原因。
 确认 D 盘可写。若 D:\\LocalDocShift 已存在，先询问用户是否更新，未获同意立即停止。
 更新前确认程序关闭并完整备份旧目录，保留 data、output 和其他用户文件，失败回滚。

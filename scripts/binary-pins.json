@@ -1,0 +1,11 @@
+{
+  "engine/libreoffice/program/soffice.com": "26c933b3de461aa494d66fa5ff17ce226df7ce44b47168f6bdb2219c04bbeaa3",
+  "engine/libreoffice/program/soffice.bin": "655d3283e86cf6fc9ffdee5edbc592722fb4381085aa447db4ae669eb03b7b3d",
+  "engine/ffmpeg/bin/ffmpeg.exe": "90e7ceda346ac3ff0dab837e863bb2d198309674215614030c3c62b71435cb6e",
+  "engine/ffmpeg/bin/ffprobe.exe": "b9278f9bb7c296f41bc531c6c4ed88971578a0f27313fd15019e104201803604",
+  "engine/unlock-music/um.exe": "e2478876ed2d4544769d2337595efe6f22dcdc485c8d4307f39500a24a1cc9af",
+  "engine/audio/source/qqmusic_decrypt.py": "17d8af483887ff37d8f1582b1f2d569dbc4025e588835fe4d2f3adf3f11edcf2",
+  "_internal/python314.dll": "f9c0a086a50d9dcea707eb270e510a6f4f86bdf9c0660448543d3791fdd4425b",
+  "_internal/PySide6/Qt6Core.dll": "2ddd0de52a60683fb8ae000e81755334a2892eb75e3b7a720a5cf721e6539835",
+  "_internal/pymupdf/_mupdf.pyd": "fbf59f700bda76d224c50948c80b5552a2d2f986ec316dcd3d75c2bd4164d2b5"
+}

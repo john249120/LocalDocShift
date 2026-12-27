@@ -1,0 +1,6 @@
+# 固定摘要覆盖的上游文件必须保持原始字节，不随 Git 的换行设置改变。
+/localdocshift/audio_engine/qqmusic_decrypt.py -text
+/localdocshift/audio_engine/LICENSE -text
+/localdocshift/audio_engine/NOTICE -text
+/licenses/** -text
+/LICENSE -text

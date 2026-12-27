@@ -1,0 +1,25 @@
+name: Windows 基础检查
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: 语法、版本和仓库相对链接
+        run: python -B scripts/check-source.py
+      - name: 合成清单测试
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force .tmp | Out-Null
+          python -B -m unittest discover -s tests -p test_release_evidence.py -v
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -B -m unittest discover -s tests -p test_portable_archive.py -v
+      - name: 说明覆盖范围
+        run: Write-Output '不运行 D 盘部署、引擎转换、签名和打包测试。'

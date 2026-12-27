@@ -23,7 +23,7 @@
 
 
 1. 发布后在 [Releases](https://github.com/john249120/LocalDocShift/releases) 的 v1.4.0 附件中 选择 `LocalDocShift-v1.4.0-portable.zip`。GitHub 的 Source code 归档不含运行环境。
-2. 对照可信发布说明验证 SHA-256。本次候选包摘要为 `e3faede7714b59295051362024051825851e33054cec1f7bc4ba30600f7fbfab`。不同构建不能沿用此值。
+2. 对照可信发布说明验证 SHA-256。本次候选包摘要为 `88a075f3fd1b81e382c94a2d9b01b8dd3634464570ae9b7247a9a19b8a7405f8`。不同构建不能沿用此值。
 3. 首次安装把 ZIP 解压到 D 盘根目录，得到 `D:\LocalDocShift\LocalDocShift.exe`。不要在 C 盘运行。已有安装时，先确认是否更新，关闭并备份整个旧目录，保留 data 和 output。
 4. 在当前用户桌面新建“文档转档助手”快捷方式，目标和图标选上述 EXE，起始位置设为 `D:\LocalDocShift`。双击启动，无需另装 Python、Office、WPS 或转换引擎。
 

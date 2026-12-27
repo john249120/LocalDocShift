@@ -21,6 +21,12 @@ class AudioIntegrations(unittest.TestCase):
     def setUpClass(cls):
         cls.store = Storage(ROOT / ".tmp" / f"audio-{time.time_ns()}")
         cls.store.prepare()
+        # Exercise the release binaries in each isolated worker root.
+        import os, shutil
+        package = os.environ.get("LDS_PACKAGE")
+        if package:
+            source = Path(package) / "engine/ffmpeg/bin"
+            shutil.copytree(source, cls.store.root / "engine/ffmpeg/bin")
         cls.out = cls.store.output()
         cls.office = cls.store.find_office()
         cls.src = audio()

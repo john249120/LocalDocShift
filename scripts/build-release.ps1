@@ -2,7 +2,7 @@
 param(
     [string] $BasePython = "D:\DeepSeek\tools\python-3.14\python\python.exe",
     [string] $LibreOffice = "D:\DeepSeek\tools\office-tools\libreoffice",
-    [string] $FFmpeg = "D:\DeepSeek\tools\ffmpeg\bin",
+    [string] $FFmpeg = "D:\DeepSeek\tools\ffmpeg-9.1\bin",
     [string] $UnlockMusic = "D:\DeepSeek\tools\unlock-music-cli\um.exe",
     [ValidatePattern('^[0-9A-Fa-f]{40}$')]
     [string] $SigningThumbprint,
@@ -25,6 +25,8 @@ try {
     if (-not (Test-Path -LiteralPath "$LibreOffice\program\soffice.com" -PathType Leaf)) {
         throw "Missing portable office engine at $LibreOffice"
     }
+    $sourceKit = Join-Path (Split-Path -Parent ([IO.Path]::GetFullPath($FFmpeg).TrimEnd('\'))) 'FFmpeg-9.1-source.zip'
+    if (-not (Test-Path -LiteralPath $sourceKit -PathType Leaf)) { throw "缺少 FFmpeg 对应源码包：$sourceKit" }
     foreach ($binary in @("ffmpeg.exe","ffprobe.exe")) {
         if (-not (Test-Path -LiteralPath (Join-Path $FFmpeg $binary) -PathType Leaf)) {
             throw "Missing audio engine binary at $(Join-Path $FFmpeg $binary)"
@@ -80,6 +82,7 @@ try {
     foreach ($binary in @("ffmpeg.exe","ffprobe.exe")) {
         Copy-Item -LiteralPath (Join-Path $FFmpeg $binary) -Destination "$package\engine\ffmpeg\bin\$binary" -Force
     }
+    Copy-Item -LiteralPath $sourceKit -Destination "$package\engine\ffmpeg\FFmpeg-9.1-source.zip"
     foreach ($item in @(
         @("$Project\localdocshift\audio_engine\LICENSE","engine\audio\mflac2mp3-LICENSE.txt"),
         @("$Project\localdocshift\audio_engine\NOTICE","engine\audio\mflac2mp3-NOTICE.txt"),

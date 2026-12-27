@@ -59,7 +59,17 @@ locked={norm(k):v for k,v in (line.split("==",1) for line in lock.read_text(enco
 for dep in deps:
     if locked.get(norm(dep["name"]))!=dep["version"] or not dep["evidence"]:
         raise ValueError("Check lock and license: "+dep["name"])
-archives={}
+kit=pkg/"engine/ffmpeg/FFmpeg-9.1-source.zip"
+import zipfile
+with zipfile.ZipFile(kit) as z:
+    outputs=json.loads(z.read("executables.json"))
+    for name in ("ffmpeg.exe","ffprobe.exe"):
+        if outputs[name]!=hashlib.sha256((ff.parent/name).read_bytes()).hexdigest():
+            raise ValueError("FFmpeg source kit does not match "+name)
+    for record in json.loads(z.read("inputs.json")):
+        if hashlib.sha256(z.read(record["name"])).hexdigest()!=record["sha256"]:
+            raise ValueError("FFmpeg source input mismatch")
+archives={"ffmpeg_source":{"sha256":hashlib.sha256(kit.read_bytes()).hexdigest(),"outputs":outputs}}
 archive=os.environ.get("LDS_FFMPEG_ZIP")
 if archive:
     archives["ffmpeg"]=compare_zip(Path(archive),pkg,{"bin/ffmpeg.exe":"engine/ffmpeg/bin/ffmpeg.exe",

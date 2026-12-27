@@ -35,6 +35,12 @@ class ArchiveTests(unittest.TestCase):
     def pack(self):
         return portable.build(self.root, self.out, "1.4.0")
 
+    def test_missing_ffmpeg_source_rejected(self):
+        (self.root / "engine/ffmpeg/FFmpeg-9.1-source.zip").unlink()
+        write_inventory(self.root)
+        with self.assertRaisesRegex(ValueError, "FFmpeg-9.1-source"):
+            self.pack()
+
     def test_layout_exclusions_checksum_and_repeat(self):
         for d in ("data", "output", ".cache", ".tmp", "__pycache__", "tests"):
             (self.root / d).mkdir()

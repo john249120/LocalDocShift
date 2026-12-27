@@ -17,6 +17,7 @@ else:
 LIMIT = 2 * 1024**3
 PREFIX = "LocalDocShift/"
 REQUIRED_FILES = (
+    "engine/ffmpeg/FFmpeg-9.1-source.zip",
     "LICENSE", "_internal/python314.dll", "_internal/PySide6/QtWidgets.pyd",
     "_internal/PySide6/Qt6Core.dll", "_internal/PIL/_imaging.cp314-win_amd64.pyd",
     "_internal/pymupdf/_mupdf.pyd", "engine/libreoffice/program/soffice.com",
@@ -102,7 +103,7 @@ def build(root, out, v):
 
 仅本地构建，未上传。[源码仓库](https://github.com/john249120/LocalDocShift) · [发布页](https://github.com/john249120/LocalDocShift/releases)。项目采用 AGPL-3.0-or-later。
 发布时在同一版本提供完整对应源码、构建脚本和各组件对应源码或适用的合规交付方式。
-FFmpeg 对应源码、Qt 与 PyMuPDF 授权义务及第三方音乐组件来源和分发权尚待核实。
+FFmpeg 与 FFprobe 对应源码和构建脚本随包放在 engine/ffmpeg/FFmpeg-9.1-source.zip。Qt、PyMuPDF、LibreOffice 和第三方音乐组件仍需完成分发审查。
 
 ## 交给部署 Agent 的指令
 
